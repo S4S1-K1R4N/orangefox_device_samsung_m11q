@@ -1,0 +1,31 @@
+# TWRP / OrangeFox fstab flags for Samsung Galaxy M11 (m11q)
+# <mount_point>   <fstype>  <device>                                         <device2>                   <flags>
+/boot             emmc      /dev/block/bootdevice/by-name/boot                                           flags=backup=1;display="Boot";flashimg=1
+/recovery         emmc      /dev/block/bootdevice/by-name/recovery                                       flags=backup=1;display="Recovery";flashimg=1
+/dtbo             emmc      /dev/block/bootdevice/by-name/dtbo                                           flags=backup=1;display="DTBO";flashimg=1
+/vbmeta           emmc      /dev/block/bootdevice/by-name/vbmeta                                         flags=backup=1;display="VBMeta";flashimg=1
+/misc             emmc      /dev/block/bootdevice/by-name/misc                                           flags=display="Misc"
+
+/cache            ext4      /dev/block/bootdevice/by-name/cache                                          flags=display="Cache"
+/metadata         ext4      /dev/block/bootdevice/by-name/metadata                                       flags=display="Metadata"
+/data             f2fs      /dev/block/bootdevice/by-name/userdata                                       flags=fileencryption=ice;
+/persist          ext4      /dev/block/bootdevice/by-name/persist                                        flags=backup=0;display="Persist"
+/efs              ext4      /dev/block/bootdevice/by-name/sec_efs                                        flags=backup=1;display="EFS"
+/efs_qcom         ext4      /dev/block/bootdevice/by-name/efs                                            flags=backup=1;subpartitionof=/efs
+/prism            ext4      /dev/block/bootdevice/by-name/prism                                          flags=backup=1;display="Prism"
+/optics           ext4      /dev/block/bootdevice/by-name/optics                                         flags=backup=1;display="Optics"
+/omr              ext4      /dev/block/bootdevice/by-name/omr                                            flags=backup=0;display="OMR"
+
+# Firmware / Modem / EFS partitions
+/firmware         vfat      /dev/block/bootdevice/by-name/apnhlos                                        flags=display="Firmware";mounttodecrypt
+/modem            emmc      /dev/block/bootdevice/by-name/apnhlos                                        flags=backup=1;display="Modem"
+/mdm              emmc      /dev/block/bootdevice/by-name/modem                                          flags=backup=1;subpartitionof=/modem
+/dsp              emmc      /dev/block/bootdevice/by-name/dsp                                            flags=backup=1;subpartitionof=/modem
+/efs1             emmc      /dev/block/bootdevice/by-name/modemst1                                       flags=backup=1;display="Modem EFS1"
+/efs2             emmc      /dev/block/bootdevice/by-name/modemst2                                       flags=backup=1;subpartitionof=/efs1
+/efsc             emmc      /dev/block/bootdevice/by-name/fsc                                            flags=backup=1;subpartitionof=/efs1
+/efsg             emmc      /dev/block/bootdevice/by-name/fsg                                            flags=backup=1;subpartitionof=/efs1
+
+# Removable Storage
+/external_sd      vfat      /dev/block/mmcblk1p1                             /dev/block/mmcblk1          flags=removable;storage;display="MicroSD Card";wipeingui
+/usb-otg          vfat      /dev/block/sdg1                                  /dev/block/sdg              flags=removable;storage;display="USB OTG";wipeingui

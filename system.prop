@@ -1,0 +1,9 @@
+#
+# system.prop for Samsung Galaxy M11 (m11q)
+#
+ro.boot.dynamic_partitions=true
+ro.product.board=QC_Reference_Phone
+ro.board.platform=msm8953
+ro.product.first_api_level=29
+ro.crypto.metadata_init_delete_all_keys.enabled=false
+ro.adb.secure=0
