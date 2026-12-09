@@ -37,13 +37,13 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     export FOX_RECOVERY_VENDOR_PARTITION="/dev/block/mapper/vendor"
     export OF_DYNAMIC_FULL_SIZE=4395630592
 
-    # Screen & Punch-hole notch settings for Galaxy M11 (720x1560)
-    export OF_SCREEN_H=1560
-    export OF_STATUS_H=80
-    export OF_STATUS_INDENT_LEFT=48
+    # Screen & Punch-hole notch settings for Galaxy M11 (720x1560 -> 1080x2340 theme space)
+    export OF_SCREEN_H=2340
+    export OF_STATUS_H=108
+    export OF_STATUS_INDENT_LEFT=144
     export OF_STATUS_INDENT_RIGHT=48
     export OF_HIDE_NOTCH=0
-    export OF_CLOCK_POS=1
+    export OF_CLOCK_POS=0
     export OF_ALLOW_DISABLE_NAVBAR=0
 
     # OrangeFox features & tools
